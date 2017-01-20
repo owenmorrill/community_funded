@@ -1,24 +1,34 @@
 function cfLoadResource(e, t, c) {
   var r = document.createElement(e);
   switch (e) {
-    case "link":
-      r.setAttribute("rel", "stylesheet"), r.setAttribute("type", "text/css"), r.setAttribute("href", t), document.getElementsByTagName("head")[0].appendChild(r);
+    case 'link':
+      r.setAttribute('rel', 'stylesheet');
+      r.setAttribute('type', 'text/css');
+      r.setAttribute('href', t);
+      document.getElementsByTagName('head')[0].appendChild(r);
       break;
-    case "script":
-      r.setAttribute("src", t), r.setAttribute("id", c), r.setAttribute("type", "text/javascript"), document.getElementsByTagName("body")[0].appendChild(r)
+
+    case 'script':
+      r.setAttribute('src', t);
+      r.setAttribute('id', c);
+      r.setAttribute('type', 'text/javascript');
+      document.getElementsByTagName('body')[0].appendChild(r);
+      break;
   }
 }
 
 function ebcfAppendLoaderJs() {
-  cfLoadResource("script", "https://" + ebcfSiteUrl + "/js/cfLoad.js?t=" + Math.floor(Math.random() * 10000000000001), "cfLoader")
+  cfLoadResource('script', 'https://' + ebcfSiteUrl + '/js/cfLoad.js?t=' + Math.floor(Math.random() * 10000000000001), 'cfLoader');
 }
-ebcfDomScriptTags = document.getElementsByTagName("script");
+
+ebcfDomScriptTags = document.getElementsByTagName('script');
 //ebcfSiteUrl = ebcfDomScriptTags[ebcfDomScriptTags.length - 1].src.match(/:\/\/(.[^/]+)/)[1];
 ebcfSiteUrl = 'empoweredby.communityfunded.com';
+
 try {
-  var jqueryIsLoaded = jQuery;
-  jQueryIsLoaded = !0
+var jQueryIsLoaded = jQuery;
+  jQueryIsLoaded = !0;
 } catch (err) {
-  var jQueryIsLoaded = !1
+  jQueryIsLoaded = !1;
 }
-jQueryIsLoaded ? ebcfAppendLoaderJs() : cfLoadResource("script", "https://" + ebcfSiteUrl + "/js/cfjQuery.js", "cfjQuery");
+jQueryIsLoaded ? ebcfAppendLoaderJs() : cfLoadResource('script', 'https://' + ebcfSiteUrl + '/js/cfjQuery.js', 'cfjQuery');
