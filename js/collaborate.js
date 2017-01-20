@@ -1,4 +1,5 @@
 function cfLoadResource(e, t, c) {
+  'use strict';
   var r = document.createElement(e);
   switch (e) {
     case 'link':
@@ -18,17 +19,21 @@ function cfLoadResource(e, t, c) {
 }
 
 function ebcfAppendLoaderJs() {
+  'use strict';
   cfLoadResource('script', 'https://' + ebcfSiteUrl + '/js/cfLoad.js?t=' + Math.floor(Math.random() * 10000000000001), 'cfLoader');
 }
 
-ebcfDomScriptTags = document.getElementsByTagName('script');
-//ebcfSiteUrl = ebcfDomScriptTags[ebcfDomScriptTags.length - 1].src.match(/:\/\/(.[^/]+)/)[1];
-ebcfSiteUrl = 'empoweredby.communityfunded.com';
+function finalLoad() {
+  ebcfDomScriptTags = document.getElementsByTagName('script');
+  // ebcfSiteUrl = ebcfDomScriptTags[ebcfDomScriptTags.length - 1].src.match(/:\/\/(.[^/]+)/)[1];
+  ebcfSiteUrl = 'empoweredby.communityfunded.com';
 
-try {
-var jQueryIsLoaded = jQuery;
-  jQueryIsLoaded = !0;
-} catch (err) {
-  jQueryIsLoaded = !1;
+  var jQueryIsLoaded = jQuery;
+  try {
+    jQueryIsLoaded = !0;
+  } catch (err) {
+    jQueryIsLoaded = !1;
+  }
+  jQueryIsLoaded ? ebcfAppendLoaderJs() : cfLoadResource('script', 'https://' + ebcfSiteUrl + '/js/cfjQuery.js', 'cfjQuery');
 }
-jQueryIsLoaded ? ebcfAppendLoaderJs() : cfLoadResource('script', 'https://' + ebcfSiteUrl + '/js/cfjQuery.js', 'cfjQuery');
+finalLoad();
