@@ -1,0 +1,12 @@
+<?php
+/**
+ * @file
+ * Install/uninstall Community Funded module.
+ */
+
+/**
+ * Implements hook_uninstall().
+ */
+function community_funded_uninstall() {
+  variable_del('community_funded_data_user');
+}
