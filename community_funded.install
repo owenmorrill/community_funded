@@ -8,5 +8,6 @@
  * Implements hook_uninstall().
  */
 function community_funded_uninstall() {
+  // Delete data user variable.
   variable_del('community_funded_data_user');
 }
