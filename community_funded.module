@@ -5,85 +5,18 @@
  * Builds out block and permissions for Community Funded campaigns.
  */
 
+use Drupal\Core\Routing\RouteMatchInterface;
+
 /**
  * Implements hook_help().
  */
-function community_funded_help($path, $arg) {
-  switch ($path) {
-    case "admin/help#community_funded":
-      $output  = '<h3>' . t('Usage') . '</h3>';
-      $output .= '<p>' . t('Make sure this module is enabled for proper meta tag settings on EmpoweredBy CF Project Pages.') . '</p>';
+function community_funded_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.community_funded':
+      $output = '<h3>' . t('About Community Funded') . '</h3>';
+      $output .= '<p>' . t('Help about Community Funded here.') . '</p>';
       return $output;
   }
-}
-
-/**
- * Implements hook_menu().
- */
-function community_funded_menu() {
-  $items = array();
-
-  $items['admin/config/system/community-funded'] = array(
-    'title' => 'Community Funded Configuration',
-    'description' => 'Configure community funded information.',
-    'page callback' => 'drupal_get_form',
-    'page arguments' => array('community_funded_admin_settings_form'),
-    'access arguments' => array('administer community funded'),
-    'file' => 'community_funded.admin.inc',
-  );
-
-  return $items;
-}
-
-/**
- * Implements hook_permission().
- */
-function community_funded_permission() {
-  return array(
-    'administer community funded' => array(
-      'title' => t('Administer Community Funded'),
-      'description' => t('Administer Community Funded configuration.'),
-      'restrict access' => TRUE,
-    ),
-  );
-}
-
-/**
- * Implements hook_block_info().
- */
-function community_funded_block_info() {
-  $blocks['community_funded'] = array(
-    'info' => t('Community Funded'),
-    'cache' => DRUPAL_NO_CACHE,
-  );
-  return $blocks;
-}
-
-/**
- * Implements hook_block_view().
- */
-function community_funded_block_view($delta = '') {
-  $block = array();
-  switch ($delta) {
-    case 'community_funded':
-      $block['subject'] = t('Community Funded');
-      $block['content'] = array(
-        '#markup' => '<div id="empowered-by-cf" data-user="' . check_plain(variable_get('community_funded_data_user', 'No data user set.')) . '">Currently empty</div>',
-        '#attached' => array(
-          'css' => array(
-            drupal_get_path('module', 'community_funded') . "/css/community_funded.css",
-          ),
-          'js' => array(
-            drupal_get_path('module', 'community_funded') . "/js/collaborate.js" => array(
-              'type' => 'file',
-              'scope' => 'footer',
-            ),
-          ),
-        ),
-      );
-      break;
-  }
-  return $block;
 }
 
 /**
