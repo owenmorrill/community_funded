@@ -7,7 +7,7 @@ use Drupal\Core\Block\BlockPluginInterface;
 use Drupal\Core\Form\FormStateInterface;
 
 /**
- * Provides the Community Funded Block
+ * Provides the Community Funded Block.
  *
  * @Block(
  *   id = "Community Funded",
@@ -30,13 +30,14 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
     }
 
     return array(
-      '#markup' => $this->t('<div id="empowered-by-cf" data-user="@data_user">Currently empty</div>', array(
+      '#markup' => $this->t('<div id="empowered-by-cf" data-user="@data_user">Currently empty</div>',
+        array(
           '@data_user' => $data_user,
         )
       ),
       '#attached' => array(
-        'library' =>  array(
-          'community_funded/com_fund_lib'
+        'library' => array(
+          'community_funded/com_fund_lib',
         ),
       ),
     );
@@ -52,8 +53,8 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
 
     $form['community_funded_data_user'] = array (
       '#type' => 'textarea',
-      '#title' => t('Community Funded User ID'),
-      '#description' => t('Enter your own Community Funded User ID here.'),
+      '#title' => $this->t('Community Funded User ID'),
+      '#description' => $this->t('Enter your own Community Funded User ID here.'),
       '#default_value' => isset($config['data_user']) ? $config['data_user'] : 'No user set',
     );
 
@@ -73,7 +74,8 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
   public function defaultConfiguration() {
     $default_config = \Drupal::config('community_funded.settings');
     return array(
-      'data_user' => $default_config->get('data_user.name')
+      'data_user' => $default_config->get('data_user.name'),
     );
   }
+
 }
