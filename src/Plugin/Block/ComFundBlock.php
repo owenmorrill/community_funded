@@ -51,7 +51,7 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
 
     $config = $this->getConfiguration();
 
-    $form['community_funded_data_user'] = array (
+    $form['community_funded_data_user'] = array(
       '#type' => 'textarea',
       '#title' => $this->t('Community Funded User ID'),
       '#description' => $this->t('Enter your own Community Funded User ID here.'),
@@ -68,11 +68,17 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
     $this->configuration['data_user'] = $form_state->getValue('community_funded_data_user');
   }
 
+  private $config;
+
+  public function __construct($config) {
+    $this->config = $config;
+  }
+
   /**
    * {@inheritdoc}
    */
   public function defaultConfiguration() {
-    $default_config = \Drupal::config('community_funded.settings');
+    $default_config = $this->config->get('community_funded.settings');
     return array(
       'data_user' => $default_config->get('data_user.name'),
     );
