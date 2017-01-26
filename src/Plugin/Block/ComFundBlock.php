@@ -70,6 +70,10 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
 
   private $config;
 
+  /**
+   * ComFundBlock constructor.
+   * @param array $config
+   */
   public function __construct($config) {
     $this->config = $config;
   }
