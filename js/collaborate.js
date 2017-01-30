@@ -1,3 +1,10 @@
+/**
+ * This script loads items to be used on Community Funded JS scripts
+ * (namely cfLoad.js) collaborate.js pulls in cfLoad.js with a randomized
+ * query string at the end for asynchronous loading--it's also used for two
+ * more JS files that are loaded from cfLoad.
+ */
+
 function cfLoadResource(e, t, c) {
   'use strict';
 

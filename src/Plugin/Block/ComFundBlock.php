@@ -74,7 +74,7 @@ class ComFundBlock extends BlockBase implements BlockPluginInterface {
   public function defaultConfiguration() {
     $default_config = \Drupal::config('community_funded.settings');
     return array(
-      'data_user' => $default_config->get('data_user.name'),
+      'data_user' => $default_config->get('community_funded.data_user'),
     );
   }
 
