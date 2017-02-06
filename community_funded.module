@@ -73,15 +73,49 @@ function community_funded_block_view($delta = '') {
           'css' => array(
             drupal_get_path('module', 'community_funded') . "/css/community_funded.css",
           ),
-          'js' => array(
-            drupal_get_path('module', 'community_funded') . "/js/collaborate.js" => array(
-              'type' => 'file',
-              'scope' => 'footer',
-            ),
-          ),
         ),
       );
       break;
   }
   return $block;
+}
+
+/**
+ * Implements hook_page_alter().
+ *
+ * If cf parameters are in url, request to cf api and
+ * add "og:" meta tags to page head.
+ */
+function community_funded_init() {
+  $site_info_block_domain = variable_get('community_funded_domain_match', '');
+
+  $params = drupal_get_query_parameters();
+
+  if (is_array($params)
+  && isset($params['cfpage']) && $params['cfpage'] == 'project'
+  && ($project_id = $params['project_id']) && !empty($params['project_id'])) {
+
+  // drupal_http_request() does not support protocol relative urls.
+  if (isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) == 'on') {
+    $protocol = 'https://';
+  } else {
+    $protocol = 'http://';
+  }
+
+  $response = drupal_http_request($protocol . 'campaigns.communityfunded.com/ebcf_ogtags.php?project_id=' . $project_id);
+
+  $data = drupal_json_decode($response->data);
+
+  dpm($data);
+
+  if ($data['site_name'] == $site_info_block_domain) {
+    //drupal_set_message('Good, they match.', 'status', FALSE);
+    $mod_path = drupal_get_path('module', 'community_funded');
+    drupal_add_js($mod_path . '/js/collaborate.js', array('type' => 'file', 'scope' => 'footer'));
+  } else {
+    drupal_set_message('Project was not found for this site.', 'error', FALSE);
+    return drupal_deliver_page(MENU_NOT_FOUND);;
+  }
+
+  }
 }
