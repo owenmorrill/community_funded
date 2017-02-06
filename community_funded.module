@@ -81,10 +81,13 @@ function community_funded_block_view($delta = '') {
 }
 
 /**
- * Implements hook_page_alter().
+ * Implements hook_init().
  *
- * If cf parameters are in url, request to cf api and
- * add "og:" meta tags to page head.
+ * Project IDs are added at the end of the URL--this checks the site domain ($data['site_name'])
+ * against the domain name added in the block configuration page (admin/config/system/community-funded).
+ * If you don't want to check, remove or comment out the entire hook_init() below.
+ *
+ * If this is successful, the JS will be loaded. If it fails, no JS and you get a Page Not Found error.
  */
 function community_funded_init() {
   $site_info_block_domain = variable_get('community_funded_domain_match', '');
@@ -106,15 +109,13 @@ function community_funded_init() {
 
   $data = drupal_json_decode($response->data);
 
-  dpm($data);
-
+  // If this is successful, the JS will be loaded. If it fails, no JS and you get a Page Not Found error.
   if ($data['site_name'] == $site_info_block_domain) {
-    //drupal_set_message('Good, they match.', 'status', FALSE);
     $mod_path = drupal_get_path('module', 'community_funded');
     drupal_add_js($mod_path . '/js/collaborate.js', array('type' => 'file', 'scope' => 'footer'));
   } else {
     drupal_set_message('Project was not found for this site.', 'error', FALSE);
-    return drupal_deliver_page(MENU_NOT_FOUND);;
+    drupal_deliver_page(MENU_NOT_FOUND);;
   }
 
   }
