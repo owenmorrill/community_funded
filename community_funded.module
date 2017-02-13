@@ -94,29 +94,37 @@ function community_funded_init() {
 
   $params = drupal_get_query_parameters();
 
-  if (is_array($params)
-  && isset($params['cfpage']) && $params['cfpage'] == 'project'
-  && ($project_id = $params['project_id']) && !empty($params['project_id'])) {
+  if (isset($params)) {
 
-  // drupal_http_request() does not support protocol relative urls.
-  if (isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) == 'on') {
-    $protocol = 'https://';
-  } else {
-    $protocol = 'http://';
-  }
+    if (is_array($params)
+      && isset($params['cfpage']) && $params['cfpage'] == 'project'
+      && ($project_id = $params['project_id']) && !empty($params['project_id'])
+    ) {
 
-  $response = drupal_http_request($protocol . 'campaigns.communityfunded.com/ebcf_ogtags.php?project_id=' . $project_id);
+      // drupal_http_request() does not support protocol relative urls.
+      if (isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) == 'on') {
+        $protocol = 'https://';
+      } else {
+        $protocol = 'http://';
+      }
 
-  $data = drupal_json_decode($response->data);
+      $response = drupal_http_request($protocol . 'campaigns.communityfunded.com/ebcf_ogtags.php?project_id=' . $project_id);
 
-  // If this is successful, the JS will be loaded. If it fails, no JS and you get a Page Not Found error.
-  if ($data['site_name'] == $site_info_block_domain) {
-    $mod_path = drupal_get_path('module', 'community_funded');
-    drupal_add_js($mod_path . '/js/collaborate.js', array('type' => 'file', 'scope' => 'footer'));
-  } else {
-    drupal_set_message('Project was not found for this site.', 'error', FALSE);
-    drupal_deliver_page(MENU_NOT_FOUND);;
-  }
+      $data = drupal_json_decode($response->data);
 
+      // If this is successful, the JS will be loaded. If it fails, no JS and you get a Page Not Found error.
+      if ($data['site_name'] == $site_info_block_domain || !isset($params)) {
+        $mod_path = drupal_get_path('module', 'community_funded');
+        drupal_add_js($mod_path . '/js/collaborate.js', array('type' => 'file', 'scope' => 'footer'));
+      } else {
+        drupal_set_message('Project was not found for this site.', 'error', FALSE);
+        drupal_deliver_page(MENU_NOT_FOUND);;
+      }
+      dpm($params);
+    } else {
+      $mod_path = drupal_get_path('module', 'community_funded');
+      drupal_add_js($mod_path . '/js/collaborate.js', array('type' => 'file', 'scope' => 'footer'));
+    }
   }
 }
+
