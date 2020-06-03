@@ -2,4 +2,5 @@ name: Community Funded
 type: module
 description: Show Community Funded campaigns via a custom block.
 core: 8.x
+core_version_requirement: ^8 || ^9
 package: Community Funded
